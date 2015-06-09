@@ -10,6 +10,15 @@ The logging behavior is customized for specific scenarios by deriving from a com
 
 The base `Logger` exposes a number of `Log` methods which accept various combinations of severity levels, event IDs, format strings, and arguments.  Additionally, and the preferred method for logging, is to use one of the methods targeting a specific severity level, such as `Debug` or `Error`.  Finally, an unformatted string can be directly written to the logger using the `Write` method.
 
+Mercury.Logging also includes a small but powerful set of loggers in its standard library.
+* `CompositeLogger` - Can roll-up a number of hosted loggers, logging to each one in a round-robin fashion.
+* `ConsoleLogger` - Like it sounds.  This logger logs to the console using `Console.Write`.
+* `DurableLogger` - Provides a durable log by serializing writes on the primary logger to disk .
+* `FileLogger` - Writes log entries to a text file.
+* `MemoryLogger` - An in-memory logger that can overwrite the oldest values when its buffer size is exceeded.
+* `PersistentLogger` - Maintains an in-memory redundancy mechanism for a primary logger, ensuring that logs will be kept in-memory until they can be written to the log source.
+
+
 ###Filtering
 
 ###Formatting the Output
