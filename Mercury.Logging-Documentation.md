@@ -18,8 +18,9 @@ Mercury.Logging also includes a small but powerful set of loggers in its standar
 * `MemoryLogger` - An in-memory logger that can overwrite the oldest values when its buffer size is exceeded.
 * `PersistentLogger` - Maintains an in-memory redundancy mechanism for a primary logger, ensuring that logs will be kept in-memory until they can be written to the log source.
 
-
 ###Filtering
+
+Filtering the log entries can be accomplished in two ways.  The first mechanism sets the `SeverityThreshold` on the logger.  If a log entry is passed with a lower severity level is passed to that logger, it will not be written.  A more flexible option for complex filtering scenarios is to provide a custom filter by subclassing `LogFilter`.  By default the `PassFilter` is used for new `Logger` instances.
 
 ###Formatting the Output
 
